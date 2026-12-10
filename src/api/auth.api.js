@@ -122,3 +122,35 @@ export const resetPassword = async (payload) => {
 };
 
 
+
+
+// Colleague login and registration methods
+export const loginUser = async (payload) => {
+  const response = await api.post("/auth/login", payload);
+
+  const token =
+    response.data?.token ||
+    response.data?.data?.token ||
+    response.data?.accessToken;
+
+  if (token) {
+    localStorage.setItem("token", token);
+  }
+
+  return response.data;
+};
+
+export const registerUser = async (payload) => {
+  const response = await api.post("/auth/register", payload);
+
+  const token =
+    response.data?.token ||
+    response.data?.data?.token ||
+    response.data?.accessToken;
+
+  if (token) {
+    localStorage.setItem("token", token);
+  }
+
+  return response.data;
+};

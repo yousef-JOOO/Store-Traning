@@ -1,159 +1,159 @@
-import { useState } from "react";
-import { useDispatch } from "react-redux";
+import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Store, Eye, EyeOff, LoaderCircle, LockKeyhole, Mail } from "lucide-react";
-import { login } from "../api/auth.api";
-import { SetUser } from "../redux-toolkit/Reducers/AuthSlice";
+import { loginUser, registerUser } from "../api/auth.api";
 
 export default function Login() {
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError("");
+  const navigate = useNavigate();
 
-    if (!email.trim() || !password) {
-      setError("Please enter your email and password.");
-      return;
-    }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setSuccessMsg("");
+    setLoading(true);
 
     try {
-      setLoading(true);
-
-      const response = await login({
-        email: email.trim(),
-        password,
-      });
-
-      const data = response.data;
-      const token = data?.token;
-      const user = data?.user;
-
-      if (!token || !user) {
-        throw new Error("Login response is missing the token or user data.");
+      if (isSignUp) {
+        await registerUser({ name, email, password });
+        setSuccessMsg("Account created successfully! Redirecting...");
+      } else {
+        await loginUser({ email, password });
+        setSuccessMsg("Logged in successfully! Redirecting...");
       }
 
-      if (user.role !== "admin") {
-        localStorage.removeItem("token");
-        throw new Error("Access denied. Admin accounts only.");
-      }
+      setTimeout(() => {
+        navigate("/profile", { replace: true });
+      }, 700);
 
-      localStorage.setItem("token", token);
-      dispatch(SetUser(user));
-
-      navigate("/profile", { replace: true });
     } catch (err) {
-      setError(
+      const msg =
         err.response?.data?.message ||
-        err.message ||
-        "Login failed. Please try again."
-      );
+        err.response?.data?.error ||
+        "Something went wrong. Please check your credentials or API connection.";
+
+      setErrorMsg(msg);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 flex items-center justify-center p-5">
-      <section className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-        <div className="flex justify-center mb-6">
-          <div className="bg-purple-100 text-purple-700 p-4 rounded-2xl">
-            <Store size={34} />
+    <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+        <h2 className="text-2xl font-bold text-center text-slate-800 mb-2">
+          {isSignUp ? "Create Account" : "Sign In"}
+        </h2>
+
+        <p className="text-sm text-center text-slate-500 mb-6">
+          {isSignUp
+            ? "Enter your details to create a new account"
+            : "Enter your email and password to continue"}
+        </p>
+
+        {errorMsg && (
+          <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-600 text-sm text-center">
+            {errorMsg}
           </div>
-        </div>
+        )}
 
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-slate-800">Koda Store</h1>
-          <p className="text-slate-500 mt-2">Admin Dashboard Login</p>
-        </div>
+        {successMsg && (
+          <div className="mb-4 p-3 rounded-lg bg-emerald-50 text-emerald-700 text-sm text-center">
+            {successMsg}
+          </div>
+        )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Email Address
-            </label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={19} />
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {isSignUp && (
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Full Name
+              </label>
               <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@example.com"
-                autoComplete="username"
+                type="text"
                 required
-                className="w-full border border-slate-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your name"
+                className="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Password
-            </label>
-            <div className="relative">
-              <LockKeyhole className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={19} />
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                required
-                className="w-full border border-slate-200 rounded-xl py-3 pl-11 pr-12 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-              </button>
-            </div>
-          </div>
-
-          {error && (
-            <div className="bg-red-50 text-red-600 border border-red-100 rounded-xl p-3 text-sm">
-              {error}
             </div>
           )}
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="example@email.com"
+              className="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-60 text-white font-semibold rounded-xl py-3 flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-semibold transition"
           >
-            {loading ? (
-              <>
-                <LoaderCircle className="animate-spin" size={20} />
-                Signing in...
-              </>
-            ) : (
-              "Sign In"
-            )}
+            {loading
+              ? "Please wait..."
+              : isSignUp
+              ? "Sign Up"
+              : "Sign In"}
           </button>
         </form>
 
-        <div className="text-right mt-4">
-          <Link
-            to="/forgot-password"
-            className="text-sm font-semibold text-purple-700 hover:text-purple-900"
-          >
-            Forgot Password?
-          </Link>
-        </div>
+        {!isSignUp && (
+          <div className="mt-3 text-right">
+            <Link
+              to="/forgot-password"
+              className="text-sm text-indigo-600 hover:underline"
+            >
+              Forgot Password?
+            </Link>
+          </div>
+        )}
 
-        <p className="text-center text-xs text-slate-400 mt-8">
-          Secure administrator access · Koda Store
-        </p>
-      </section>
-    </main>
+        <div className="mt-6 text-center text-sm text-slate-600">
+          {isSignUp ? "Already have an account? " : "Don't have an account? "}
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsSignUp(!isSignUp);
+              setErrorMsg("");
+              setSuccessMsg("");
+            }}
+            className="text-indigo-600 font-semibold hover:underline"
+          >
+            {isSignUp ? "Sign In" : "Sign Up"}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
