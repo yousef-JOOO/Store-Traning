@@ -38,8 +38,9 @@ export default function WishList() {
     setFavorites([])
     try{
         await clearWishlist()
-    }catch{
+    }catch(e){
         setFavorites(prev)
+        alert(e.response?.data?.massage ||"there is error ")
 
     }finally{
         setClearing(false)
@@ -54,13 +55,13 @@ if(favorites.length ===0)return <p className="text-center my-6 text-2xl"> your w
 
   return(
     <>
-    <section>
+    <section className="mx-auto max-w-7xl px-4 py-8">
         <h3> WishList ({favorites.length})</h3>
 
         {favorites.length >0 && (
  <button className="bg-gray-400 text-white py-2 px-3 rounded-md mx-2  hover:bg-gray-500 hover:cursor-pointer" onClick={handelClearWishList}>{clearing ? "clearing..":"clear all"}</button>
         )}
-        <div className="grid">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {favorites.map((fav)=>(
                 <ProductsCard key={fav._id} product={fav} onRmove={handelRemove}/>
                
