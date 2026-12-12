@@ -3,6 +3,7 @@ import "./App.css";
 import ProfileSettings from "./pages/ProfileSettings";
 import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/profile" element={<ProfileSettings />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="/" element={<Navigate to="/profile" replace />} />
         <Route path="*" element={<Navigate to="/profile" replace />} />
       </Routes>
