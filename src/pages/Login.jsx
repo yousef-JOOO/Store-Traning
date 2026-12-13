@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { loginUser, registerUser } from "../api/auth.api";
@@ -31,7 +32,6 @@ export default function Login() {
       setTimeout(() => {
         navigate("/profile", { replace: true });
       }, 700);
-
     } catch (err) {
       const msg =
         err.response?.data?.message ||
@@ -139,7 +139,9 @@ export default function Login() {
         )}
 
         <div className="mt-6 text-center text-sm text-slate-600">
-          {isSignUp ? "Already have an account? " : "Don't have an account? "}
+          {isSignUp
+            ? "Already have an account? "
+            : "Don't have an account? "}
 
           <button
             type="button"

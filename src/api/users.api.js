@@ -1,6 +1,5 @@
 import api from "./axios";
 
-// Admin user management
 export const getAllUsers = () =>
   api.get("/users/all");
 
