@@ -86,3 +86,14 @@ export const resetPassword = async (payload) => {
 
   return response.data;
 };
+
+
+// FORGOT PASSWORD - SEND OTP
+export const forgotPassword = async (payload) => {
+  const response = await api.post(
+    "/auth/forgot-password/send-otp",
+    payload
+  );
+
+  return response.data;
+};
