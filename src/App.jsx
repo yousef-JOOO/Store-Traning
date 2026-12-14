@@ -15,7 +15,7 @@ function App() {
         <Route path="*" element={<Navigate to="/profile" replace />} />
       </Routes>
     </BrowserRouter>
-  );
+      );
 }
 
 export default App;
