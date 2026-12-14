@@ -5,7 +5,10 @@ import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
 import Home from './pages/Home'
 import Orders from './pages/Orders'
+import Checkout from "./pages/Checkout";
+import OrderSuccess from "./pages/OrderSuccess";
 import OrderDetails from "./pages/OrderDetails";
+
 function App() {
   return (
     <BrowserRouter>
@@ -15,10 +18,13 @@ function App() {
         <Route path="/profile" element={<ProfileSettings />} />
         <Route path="/home" element={<Home />} />
         <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route path="*" element={<h2>PAGE Not FOUND</h2>} />
         <Route path="/orders" element={<Orders/>} />
         <Route path="/ordersDetails" element={<OrderDetails/>} />
-
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-success/:id" element={<OrderSuccess />} />
+        <Route path="/orders/:id" element={<OrderDetails />} />
+        <Route path="/" element={<Navigate to="/profile" replace />} />
+        <Route path="*" element={<Navigate to="/profile" replace />} />
       </Routes>
     </BrowserRouter>
       );
