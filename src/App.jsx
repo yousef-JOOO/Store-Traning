@@ -14,6 +14,7 @@ function App() {
         <Route path="/home" element={<Home />} />
         <Route path="/" element={<Navigate to="/home" replace />} />
         <Route path="*" element={<h2>PAGE Not FOUND</h2>} />
+
       </Routes>
     </BrowserRouter>
       );
