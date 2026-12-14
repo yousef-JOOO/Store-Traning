@@ -9,6 +9,7 @@ import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
 import OrderDetails from "./pages/OrderDetails";
 import Cart from "./pages/Cart";
+import WishList from "./pages/WishList";
 
 function App() {
   return (
@@ -16,6 +17,8 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/wishList" element={<WishList />} />
+
         <Route path="/profile" element={<ProfileSettings />} />
         <Route path="/home" element={<Home />} />
         <Route path="/" element={<Navigate to="/home" replace />} />
@@ -25,6 +28,7 @@ function App() {
         <Route path="/orders/:id" element={<OrderDetails />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="*" element={<Navigate to="/profile" replace />} />
+
       </Routes>
     </BrowserRouter>
       );
