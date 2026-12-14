@@ -1,22 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { getProducts } from "../APIS/products.api";
-import { addToCart } from "../APIS/cart.api";
+import { addCartItem } from "../APIS/cart.api";
 import "./ProductsPage.css";
-
-const CATEGORY_AR_TO_EN = {
-  "اجهزة الكترونية": "Electronics",
-  "أجهزة إلكترونية": "Electronics",
-  "اجهزة إلكترونية": "Electronics",
-  "أجهزة الكترونية": "Electronics",
-};
-const translateCategory = (name) =>
-  CATEGORY_AR_TO_EN[String(name).trim()] ?? name;
+import {
+  getMyWishlist,
+  addToWishlist,
+  removeFromWishlist,
+} from "../APIS/wishlist.api";
 
 const normalizeProduct = (p) => ({
   id: p._id ?? p.id,
   name: p.name ?? p.title ?? "Unnamed product",
-  category: translateCategory(p.category?.name ?? p.category ?? "other"),
+  category: p.category?.name ?? p.category ?? "other",
   price: Number(p.price ?? 0), 
   oldPrice: p.oldPrice ? Number(p.oldPrice) : null, 
   rating: Number(p.rating ?? 0),
@@ -31,30 +27,6 @@ const normalizeProduct = (p) => ({
     "",
 });
 
-const EXTRA_PRODUCTS = [
-  {
-    id: "extra-1",
-    name: "Smart Glucose Monitor",
-    category: "Electronics",
-    price: 1999,
-    oldPrice: null,
-    rating: 0,
-    reviews: 0,
-    stock: 15,
-    image: "/products/product-4.webp",
-  },
-  {
-    id: "extra-2",
-    name: "iPad Pro with Magic Keyboard",
-    category: "Electronics",
-    price: 3499,
-    oldPrice: null,
-    rating: 0,
-    reviews: 0,
-    stock: 8,
-    image: "/products/product-5.webp",
-  },
-];
 
 const formatPrice = (n) =>
   "EGP " + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -192,59 +164,133 @@ export default function ProductsPage() {
   const [sortBy, setSortBy] = useState("default");
   const [liked, setLiked] = useState(new Set());
 
-  useEffect(() => {
-    let cancelled = false;
+ useEffect(() => {
+  let cancelled = false;
 
-    async function loadProducts() {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const { data: json } = await getProducts();
-        const list = Array.isArray(json) ? json : json.data ?? json.products ?? [];
-        const uploadedImages = [
-          "/products/product-1.webp",
-          "/products/product-2.webp",
-          "/products/product-3.webp",
-        ];
-        if (!cancelled) {
-          setProducts(
-            list.slice(0, 3).map((product, index) => ({
-              ...normalizeProduct(product),
-              image: uploadedImages[index],
-            })).concat(EXTRA_PRODUCTS)
-          );
-        }
-      } catch (err) {
-        if (!cancelled)
-          setError(err.response?.data?.message ?? err.message ?? "Something went wrong");
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-
-    loadProducts();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  async function handleAddToCart(product) {
+  async function loadProducts() {
     try {
-      if (!String(product.id).startsWith("extra-")) await addToCart(product.id, 1);
-      toast.success(`${product.name} added to cart`);
+      setLoading(true);
+      setError(null);
+
+      const { data: json } = await getProducts();
+
+      const list = Array.isArray(json)
+        ? json
+        : json.data ?? json.products ?? [];
+
+      if (!cancelled) {
+        setProducts(list.map(normalizeProduct));
+      }
     } catch (err) {
-      toast.error(err.response?.data?.message ?? "Could not add to cart");
+      if (!cancelled) {
+        setError(
+          err.response?.data?.message ??
+          err.message ??
+          "Something went wrong"
+        );
+      }
+    } finally {
+      if (!cancelled) setLoading(false);
     }
   }
 
-  const toggleLike = (id) =>
+  async function loadWishlist() {
+  try {
+    const response = await getMyWishlist();
+
+    const wishlistProducts = response.data?.wishlist?.products ?? [];
+
+    const productIds = wishlistProducts
+      .map((product) => {
+        if (typeof product === "string") return product;
+
+        return product?._id ?? product?.id ?? product?.productId;
+      })
+      .filter(Boolean)
+      .map(String);
+
+    if (!cancelled) {
+      setLiked(new Set(productIds));
+    }
+  } catch (err) {
+    console.error(
+      "LOAD WISHLIST ERROR:",
+      err.response?.data || err
+    );
+  }
+}
+
+  loadProducts();
+  loadWishlist();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
+  async function handleAddToCart(product) {
+  try {
+    await addCartItem({
+      productId: product.id,
+      quantity: 1,
+    });
+
+    toast.success(`${product.name} added to cart`);
+  } catch (err) {
+    console.error("ADD TO CART ERROR:", err.response?.data || err);
+
+    toast.error(
+      err.response?.data?.message ?? "Could not add to cart"
+    );
+  }
+}
+  const toggleLike = async (productId) => {
+  const id = String(productId);
+  const isLiked = liked.has(id);
+
+  console.log("WISHLIST CLICK:", {
+    productId: id,
+    isLiked,
+  });
+
+  try {
+    const response = isLiked
+      ? await removeFromWishlist(id)
+      : await addToWishlist(id);
+
+    console.log("WISHLIST API SUCCESS:", {
+      status: response.status,
+      data: response.data,
+    });
+
     setLiked((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+
+      if (isLiked) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+
       return next;
     });
 
+    toast.success(
+      isLiked ? "Removed from wishlist" : "Added to wishlist"
+    );
+  } catch (err) {
+    console.error("WISHLIST API ERROR:", {
+      status: err.response?.status,
+      response: err.response?.data,
+      url: err.config?.url,
+      method: err.config?.method,
+      productId: id,
+    });
+
+    toast.error(
+      err.response?.data?.message || "Could not update wishlist"
+    );
+  }
+};
   const categories = useMemo(
     () => ["all", ...new Set(products.map((p) => p.category))],
     [products]
