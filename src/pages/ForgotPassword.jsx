@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { forgotPassword, resetPassword } from "../api/auth.api";
@@ -63,17 +64,17 @@ export default function ForgotPassword() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100 flex items-center justify-center p-5">
-      <section className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+    <main className="min-h-screen bg-slate-100 dark:bg-[#161c2c] flex items-center justify-center p-5">
+      <section className="w-full max-w-md bg-white dark:bg-[#202a3c] rounded-2xl shadow-xl p-8">
         <div className="flex justify-center mb-6">
-          <div className="bg-purple-100 text-purple-700 p-4 rounded-2xl">
+          <div className="bg-purple-100 dark:bg-[#302d55] text-purple-700 dark:text-[#aaa5ff] p-4 rounded-2xl">
             <LockKeyhole size={34} />
           </div>
         </div>
 
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-slate-800">Reset Password</h1>
-          <p className="text-slate-500 mt-2">
+          <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Reset Password</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-2">
             {step === 1
               ? "Enter your email to receive a verification code."
               : "Enter the code sent to your email and choose a new password."}
@@ -83,7 +84,7 @@ export default function ForgotPassword() {
         {step === 1 ? (
           <form onSubmit={handleSendOTP} className="space-y-5">
             <label className="block">
-              <span className="block text-sm font-semibold text-slate-700 mb-2">
+              <span className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Email Address
               </span>
               <div className="relative">
@@ -94,7 +95,7 @@ export default function ForgotPassword() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@example.com"
                   required
-                  className="w-full border border-slate-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                  className="w-full border border-slate-200 dark:border-[#2b3548] bg-white dark:bg-[#161f30] text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:focus:ring-[#302d55]"
                 />
               </div>
             </label>
@@ -110,7 +111,7 @@ export default function ForgotPassword() {
         ) : (
           <form onSubmit={handleResetPassword} className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 Verification Code
               </label>
               <div className="relative">
@@ -123,13 +124,13 @@ export default function ForgotPassword() {
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
                   placeholder="Enter 6-digit code"
                   required
-                  className="w-full border border-slate-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                  className="w-full border border-slate-200 dark:border-[#2b3548] bg-white dark:bg-[#161f30] text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:focus:ring-[#302d55]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2">
+              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 New Password
               </label>
               <div className="relative">
@@ -141,7 +142,7 @@ export default function ForgotPassword() {
                   placeholder="At least 6 characters"
                   minLength={6}
                   required
-                  className="w-full border border-slate-200 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                  className="w-full border border-slate-200 dark:border-[#2b3548] bg-white dark:bg-[#161f30] text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl py-3 pl-11 pr-4 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 dark:focus:ring-[#302d55]"
                 />
               </div>
             </div>
@@ -163,7 +164,7 @@ export default function ForgotPassword() {
                 setError("");
                 setSuccess("");
               }}
-              className="w-full text-purple-700 text-sm font-semibold"
+              className="w-full text-purple-700 dark:text-[#aaa5ff] text-sm font-semibold"
             >
               Change Email Address
             </button>
@@ -171,13 +172,13 @@ export default function ForgotPassword() {
         )}
 
         {error && (
-          <div className="mt-5 bg-red-50 text-red-600 border border-red-100 rounded-xl p-3 text-sm">
+          <div className="mt-5 bg-red-50 dark:bg-[#3a252e] text-red-600 dark:text-red-300 border border-red-100 dark:border-[#59313d] rounded-xl p-3 text-sm">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mt-5 bg-green-50 text-green-700 border border-green-100 rounded-xl p-3 text-sm">
+          <div className="mt-5 bg-green-50 dark:bg-[#203a32] text-green-700 dark:text-green-300 border border-green-100 dark:border-[#2b5144] rounded-xl p-3 text-sm">
             {success}
             {step === 2 && success.toLowerCase().includes("success") && (
               <Link to="/login" className="block mt-3 font-bold underline">
@@ -189,7 +190,7 @@ export default function ForgotPassword() {
 
         <Link
           to="/login"
-          className="flex items-center justify-center gap-2 text-slate-500 hover:text-purple-700 mt-8 text-sm"
+          className="flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-purple-700 dark:hover:text-[#aaa5ff] mt-8 text-sm"
         >
           <ArrowLeft size={17} />
           Back to Login

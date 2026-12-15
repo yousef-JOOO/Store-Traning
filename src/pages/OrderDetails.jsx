@@ -11,12 +11,10 @@ import "./OrderDetails.css";
 function OrderDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cancelling, setCancelling] = useState(false);
-
   const fetchOrderDetails = async () => {
     try {
       setLoading(true);

@@ -51,21 +51,6 @@ export const getme = () => api.get("/auth/me");
 // Support both naming conventions
 export const getMe = getme;
 
-// REGISTER - SIGNUP
-export const registerUser = async (payload) => {
-  const response = await api.post("/auth/signup", payload);
-
-  const token =
-    response.data?.token ||
-    response.data?.data?.token ||
-    response.data?.accessToken;
-
-  if (token) {
-    localStorage.setItem("token", token);
-  }
-
-  return response.data;
-};
 
 // REGISTER - SEND OTP
 export const register = async (payload) => {
@@ -95,5 +80,19 @@ export const forgotPassword = async (payload) => {
     payload
   );
 
+  return response.data;
+};
+
+
+export const registerUser = async (payload) => {
+  const response = await api.post("/auth/register/send-otp", payload);
+
+  return response.data;
+};
+
+
+// VERIFY REGISTRATION OTP
+export const verifyOTP = async (payload) => {
+  const response = await api.post("/auth/register/verify-otp", payload);
   return response.data;
 };

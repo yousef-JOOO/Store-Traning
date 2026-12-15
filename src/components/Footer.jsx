@@ -3,7 +3,7 @@ import { Globe, MessageCircle, Heart, Zap } from "lucide-react";
 
 function Footer() {
   return (
-    <footer className="w-full bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-20 py-10 m-5">
+    <footer className="w-full bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-20 py-10 ">
       <div className="flex flex-col lg:flex-row justify-between gap-10">
 
         <div className="flex flex-col gap-3">

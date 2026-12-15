@@ -2,7 +2,6 @@
 .orders-page {
   min-height: 100vh;
   padding: 45px 20px;
-  background: #f7f8fc;
 }
 
 .orders-container {
@@ -20,12 +19,10 @@
 
 .orders-heading h1 {
   font-size: 30px;
-  color: #25243a;
   margin-bottom: 8px;
 }
 
 .orders-heading p {
-  color: #77778b;
   font-size: 15px;
 }
 
@@ -34,16 +31,9 @@
   align-items: center;
   gap: 8px;
   padding: 11px 18px;
-  border: 1px solid #6252d9;
+  border: 1px solid;
   border-radius: 9px;
-  background: white;
-  color: #6252d9;
   cursor: pointer;
-}
-
-.refresh-orders-btn:hover {
-  background: #6252d9;
-  color: white;
 }
 
 .refresh-orders-btn:disabled {
@@ -55,28 +45,23 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: white;
   padding: 22px;
   border-radius: 14px;
-  border: 1px solid #eeeef5;
+  border: 1px solid;
   margin-bottom: 25px;
   max-width: 280px;
 }
 
 .orders-summary-icon {
-  background: #efedff;
-  color: #6252d9;
   padding: 13px;
   border-radius: 12px;
 }
 
 .orders-summary h3 {
   font-size: 24px;
-  color: #25243a;
 }
 
 .orders-summary p {
-  color: #858599;
   font-size: 13px;
 }
 
@@ -87,11 +72,9 @@
 }
 
 .order-card {
-  background: white;
   padding: 24px;
   border-radius: 14px;
-  border: 1px solid #eeeef5;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid;
 }
 
 .order-card-header {
@@ -99,17 +82,15 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 20px;
-  border-bottom: 1px solid #eeeef5;
+  border-bottom: 1px solid;
 }
 
 .order-card-header h3 {
-  color: #25243a;
   font-size: 17px;
   margin-top: 6px;
 }
 
 .order-label {
-  color: #89899b;
   font-size: 12px;
 }
 
@@ -121,21 +102,19 @@
 }
 
 .order-card-info p {
-  color: #333347;
   font-size: 14px;
   margin-top: 7px;
   font-weight: 500;
 }
 
 .order-total {
-  color: #6252d9 !important;
   font-weight: 700 !important;
 }
 
 .order-card-footer {
   display: flex;
   justify-content: flex-end;
-  border-top: 1px solid #eeeef5;
+  border-top: 1px solid;
   padding-top: 18px;
 }
 
@@ -143,8 +122,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #6252d9;
-  color: white;
   text-decoration: none;
   padding: 10px 17px;
   border-radius: 8px;
@@ -152,26 +129,18 @@
   transition: 0.2s;
 }
 
-.order-details-btn:hover {
-  background: #4d3fc0;
-}
-
 .orders-message,
 .orders-empty {
-  background: white;
   border-radius: 14px;
   padding: 45px 20px;
   text-align: center;
-  color: #77778b;
 }
 
 .orders-empty svg {
-  color: #6252d9;
   margin-bottom: 15px;
 }
 
 .orders-empty h2 {
-  color: #25243a;
   margin-bottom: 10px;
 }
 
@@ -183,8 +152,6 @@
 .error-message button {
   margin-top: 15px;
   padding: 10px 20px;
-  background: #6252d9;
-  color: white;
   border: none;
   border-radius: 8px;
   cursor: pointer;

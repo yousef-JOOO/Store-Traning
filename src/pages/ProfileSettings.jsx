@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -137,7 +138,6 @@ export default function ProfileSettings() {
     try {
       await logout();
     } catch (err) {
-      console.error("Logout request failed:", err);
     } finally {
       localStorage.removeItem("token");
       dispatch(SetLogout());
@@ -147,7 +147,7 @@ export default function ProfileSettings() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[65vh] gap-[14px] p-6 text-[#778397] text-center">
+      <div className="flex flex-col items-center justify-center min-h-[65vh] gap-[14px] p-6 text-[#778397] dark:text-slate-400 text-center bg-[#f7f8fc] dark:bg-[#161c2c]">
         <LoaderCircle className="animate-spin" size={42} />
         <p className="m-0">Loading your profile...</p>
       </div>
@@ -156,9 +156,9 @@ export default function ProfileSettings() {
 
   if (!user) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[65vh] gap-[14px] p-6 text-[#778397] text-center">
+      <div className="flex flex-col items-center justify-center min-h-[65vh] gap-[14px] p-6 text-[#778397] dark:text-slate-400 text-center bg-[#f7f8fc] dark:bg-[#161c2c]">
         <AlertCircle size={38} />
-        <h2 className="m-0 text-[#253044]">Unable to load profile</h2>
+        <h2 className="m-0 text-[#253044] dark:text-white">Unable to load profile</h2>
         <p className="m-0">{error || "Please log in again."}</p>
         <button
           className="mt-[10px] px-[22px] py-3 border-0 rounded-[10px] bg-[#6252d9] text-white cursor-pointer"
@@ -171,58 +171,58 @@ export default function ProfileSettings() {
   }
 
   const inputClassName =
-    "w-full min-h-[48px] px-[14px] border border-[#dfe3eb] rounded-[10px] outline-none bg-white text-[#293449] font-normal focus:border-[#6252d9] focus:shadow-[0_0_0_3px_rgba(98,82,217,0.1)]";
+    "w-full min-h-[48px] px-[14px] border border-[#dfe3eb] dark:border-[#354158] rounded-[10px] outline-none bg-white dark:bg-[#161f30] text-[#293449] dark:text-white placeholder:text-slate-400 font-normal focus:border-[#6252d9] focus:shadow-[0_0_0_3px_rgba(98,82,217,0.1)]";
 
   const labelClassName =
-    "flex flex-col gap-[9px] text-[#4c566a] text-sm font-semibold";
+    "flex flex-col gap-[9px] text-[#4c566a] dark:text-slate-300 text-sm font-semibold";
 
   return (
-    <main className="min-h-screen bg-[#f7f8fc] text-[#202b3c] px-4 pt-[34px] pb-[45px] min-[651px]:px-6 min-[651px]:pt-12 min-[651px]:pb-16">
+    <main className="min-h-screen bg-[#f7f8fc] dark:bg-[#161c2c] text-[#202b3c] dark:text-slate-200 px-4 pt-[34px] pb-[45px] min-[651px]:px-6 min-[651px]:pt-12 min-[651px]:pb-16">
       <div className="w-full max-w-[1050px] mx-auto">
         <header className="flex justify-between items-center mb-8">
           <div>
-            <span className="block mb-[9px] text-[#6252d9] text-xs font-extrabold tracking-[1.5px]">
+            <span className="block mb-[9px] text-[#6252d9] dark:text-[#aaa5ff] text-xs font-extrabold tracking-[1.5px]">
               ACCOUNT SETTINGS
             </span>
-            <h1 className="m-0 text-[#202b3c] text-[clamp(28px,4vw,38px)] font-bold">
+            <h1 className="m-0 text-[#202b3c] dark:text-white text-[clamp(28px,4vw,38px)] font-bold">
               My Profile
             </h1>
-            <p className="mt-[9px] mb-0 text-[#778397] text-[15px]">
+            <p className="mt-[9px] mb-0 text-[#778397] dark:text-slate-400 text-[15px]">
               Manage your personal information and account details.
             </p>
           </div>
         </header>
 
         {error && (
-          <div className="flex items-center gap-[10px] mb-5 px-4 py-[13px] rounded-[10px] text-sm border border-[#ffd8d8] bg-[#fff3f3] text-[#c33c3c]">
+          <div className="flex items-center gap-[10px] mb-5 px-4 py-[13px] rounded-[10px] text-sm border border-[#ffd8d8] dark:border-[#743b46] bg-[#fff3f3] dark:bg-[#38232d] text-[#c33c3c] dark:text-[#ff929c]">
             <AlertCircle size={18} />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="flex items-center gap-[10px] mb-5 px-4 py-[13px] rounded-[10px] text-sm border border-[#cdebd8] bg-[#f0fbf4] text-[#25824b]">
+          <div className="flex items-center gap-[10px] mb-5 px-4 py-[13px] rounded-[10px] text-sm border border-[#cdebd8] dark:border-[#315d48] bg-[#f0fbf4] dark:bg-[#1d382d] text-[#25824b] dark:text-[#7cdaa1]">
             <ShieldCheck size={18} />
             <span>{success}</span>
           </div>
         )}
 
-        <section className="mb-6 bg-white border border-[#e5e7ed] shadow-[0_3px_12px_rgba(28,39,60,0.025)] rounded-[17px] px-[18px] py-[22px] min-[651px]:rounded-[20px] min-[651px]:p-[30px]">
+        <section className="mb-6 bg-white dark:bg-[#202a3c] shadow-[0_3px_12px_rgba(28,39,60,0.025)] dark:shadow-none rounded-[17px] px-[18px] py-[22px] min-[651px]:rounded-[20px] min-[651px]:p-[30px]">
           <div className="flex items-center gap-[11px] min-[651px]:gap-[14px] mb-[27px]">
-            <div className="grid place-items-center shrink-0 w-[41px] h-[41px] min-[651px]:w-[46px] min-[651px]:h-[46px] rounded-[13px] bg-[#f0edff] text-[#6252d9]">
+            <div className="grid place-items-center shrink-0 w-[41px] h-[41px] min-[651px]:w-[46px] min-[651px]:h-[46px] rounded-[13px] bg-[#f0edff] dark:bg-[#302d55] text-[#6252d9] dark:text-[#aaa5ff]">
               <User size={21} />
             </div>
             <div>
-              <h2 className="m-0 text-[#253044] text-[17px] min-[651px]:text-[20px] font-bold">
+              <h2 className="m-0 text-[#253044] dark:text-white text-[17px] min-[651px]:text-[20px] font-bold">
                 Personal Information
               </h2>
-              <p className="mt-[5px] mb-0 text-[#8a94a5] text-[13px]">
+              <p className="mt-[5px] mb-0 text-[#8a94a5] dark:text-slate-400 text-[13px]">
                 Your account details
               </p>
             </div>
             {!editing && (
               <button
-                className="inline-flex items-center justify-center gap-[9px] min-h-[46px] px-5 rounded-[11px] font-semibold no-underline cursor-pointer transition-all duration-200 ease-in-out border-[1.5px] border-[#6252d9] bg-white text-[#6252d9] hover:bg-[#f3f0ff] ml-auto max-[650px]:min-h-[40px] max-[650px]:px-[11px] max-[650px]:text-xs max-[370px]:px-2"
+                className="inline-flex items-center justify-center gap-[9px] min-h-[46px] px-5 rounded-[11px] font-semibold no-underline cursor-pointer transition-all duration-200 ease-in-out border-[1.5px] border-[#6252d9] dark:border-[#8175ed] bg-white dark:bg-[#202a3c] text-[#6252d9] dark:text-[#aaa5ff] hover:bg-[#f3f0ff] dark:hover:bg-[#302d55] ml-auto max-[650px]:min-h-[40px] max-[650px]:px-[11px] max-[650px]:text-xs max-[370px]:px-2"
                 onClick={handleEdit}
               >
                 <Edit3 size={17} />
@@ -231,8 +231,8 @@ export default function ProfileSettings() {
             )}
           </div>
 
-          <div className="flex items-start min-[651px]:items-center max-[370px]:flex-col gap-4 min-[651px]:gap-[23px] pt-1 pb-[27px] border-b border-[#edf0f4]">
-            <div className="grid place-items-center shrink-0 overflow-hidden w-[91px] h-[91px] min-[651px]:w-[116px] min-[651px]:h-[116px] rounded-full border-4 border-[#f0edff] bg-[#f1f2f6] text-[#8d91a2]">
+          <div className="flex items-start min-[651px]:items-center max-[370px]:flex-col gap-4 min-[651px]:gap-[23px] pt-1 pb-[27px] border-b border-[#edf0f4] dark:border-[#2b3548]">
+            <div className="grid place-items-center shrink-0 overflow-hidden w-[91px] h-[91px] min-[651px]:w-[116px] min-[651px]:h-[116px] rounded-full border-4 border-[#f0edff] dark:border-[#302d55] bg-[#f1f2f6] dark:bg-[#293448] text-[#8d91a2] dark:text-slate-400">
               {user.avatar ? (
                 <img
                   className="w-full h-full object-cover"
@@ -247,13 +247,13 @@ export default function ProfileSettings() {
               )}
             </div>
             <div>
-              <h3 className="mt-0 mb-[6px] text-[#202b3c] text-[20px] min-[651px]:text-[24px] font-bold">
+              <h3 className="mt-0 mb-[6px] text-[#202b3c] dark:text-white text-[20px] min-[651px]:text-[24px] font-bold">
                 {user.username || "Admin"}
               </h3>
-              <p className="mt-0 mb-[9px] text-[#778397] text-[13px] min-[651px]:text-[15px] max-[650px]:break-words">
+              <p className="mt-0 mb-[9px] text-[#778397] dark:text-slate-400 text-[13px] min-[651px]:text-[15px] max-[650px]:break-words">
                 {user.email || "No email available"}
               </p>
-              <span className="inline-flex px-3 py-[5px] rounded-[20px] bg-[#f0edff] text-[#6252d9] text-xs font-bold capitalize">
+              <span className="inline-flex px-3 py-[5px] rounded-[20px] bg-[#f0edff] dark:bg-[#302d55] text-[#6252d9] dark:text-[#aaa5ff] text-xs font-bold capitalize">
                 {user.role || "Admin"}
               </span>
             </div>
@@ -305,7 +305,7 @@ export default function ProfileSettings() {
               <div className="flex max-[650px]:flex-col-reverse min-[651px]:col-span-full justify-end gap-3 mt-[5px]">
                 <button
                   type="button"
-                  className="inline-flex items-center justify-center gap-[9px] min-h-[46px] px-5 rounded-[11px] font-semibold no-underline cursor-pointer transition-all duration-200 ease-in-out border border-[#dfe3eb] bg-white text-[#697487] hover:bg-[#f6f7fa] disabled:opacity-65 disabled:cursor-not-allowed max-[650px]:w-full"
+                  className="inline-flex items-center justify-center gap-[9px] min-h-[46px] px-5 rounded-[11px] font-semibold no-underline cursor-pointer transition-all duration-200 ease-in-out border border-[#dfe3eb] dark:border-[#354158] bg-white dark:bg-[#202a3c] text-[#697487] dark:text-slate-300 hover:bg-[#f6f7fa] dark:hover:bg-[#293448] disabled:opacity-65 disabled:cursor-not-allowed max-[650px]:w-full"
                   onClick={() => setEditing(false)}
                   disabled={saving}
                 >
@@ -328,29 +328,29 @@ export default function ProfileSettings() {
             </form>
           ) : (
             <div className="grid grid-cols-1 min-[651px]:grid-cols-2 gap-5 min-[651px]:gap-[23px] pt-[27px]">
-              <div className="flex items-center gap-[14px] text-[#9aa5b6]">
+              <div className="flex items-center gap-[14px] text-[#9aa5b6] dark:text-slate-400">
                 <Mail size={21} />
                 <div className="flex flex-col min-w-0 gap-[5px]">
-                  <span className="text-[#8993a3] text-xs">Email Address</span>
-                  <strong className="break-words text-[#465267] text-[15px] font-semibold">
+                  <span className="text-[#8993a3] dark:text-slate-400 text-xs">Email Address</span>
+                  <strong className="break-words text-[#465267] dark:text-slate-200 text-[15px] font-semibold">
                     {user.email || "Not provided"}
                   </strong>
                 </div>
               </div>
-              <div className="flex items-center gap-[14px] text-[#9aa5b6]">
+              <div className="flex items-center gap-[14px] text-[#9aa5b6] dark:text-slate-400">
                 <Phone size={21} />
                 <div className="flex flex-col min-w-0 gap-[5px]">
-                  <span className="text-[#8993a3] text-xs">Phone Number</span>
-                  <strong className="break-words text-[#465267] text-[15px] font-semibold">
+                  <span className="text-[#8993a3] dark:text-slate-400 text-xs">Phone Number</span>
+                  <strong className="break-words text-[#465267] dark:text-slate-200 text-[15px] font-semibold">
                     {user.phone || "Not provided"}
                   </strong>
                 </div>
               </div>
-              <div className="flex items-center gap-[14px] text-[#9aa5b6]">
+              <div className="flex items-center gap-[14px] text-[#9aa5b6] dark:text-slate-400">
                 <ShieldCheck size={21} />
                 <div className="flex flex-col min-w-0 gap-[5px]">
-                  <span className="text-[#8993a3] text-xs">Account Role</span>
-                  <strong className="break-words text-[#465267] text-[15px] font-semibold">
+                  <span className="text-[#8993a3] dark:text-slate-400 text-xs">Account Role</span>
+                  <strong className="break-words text-[#465267] dark:text-slate-200 text-[15px] font-semibold">
                     {user.role || "Admin"}
                   </strong>
                 </div>
@@ -359,16 +359,16 @@ export default function ProfileSettings() {
           )}
         </section>
 
-        <section className="mb-6 bg-white border border-[#e5e7ed] shadow-[0_3px_12px_rgba(28,39,60,0.025)] rounded-[17px] px-[18px] py-[22px] min-[651px]:rounded-[20px] min-[651px]:p-[30px]">
+        <section className="mb-6 bg-white dark:bg-[#202a3c] shadow-[0_3px_12px_rgba(28,39,60,0.025)] dark:shadow-none rounded-[17px] px-[18px] py-[22px] min-[651px]:rounded-[20px] min-[651px]:p-[30px]">
           <div className="flex items-center gap-[11px] min-[651px]:gap-[14px] mb-[27px]">
-            <div className="grid place-items-center shrink-0 w-[41px] h-[41px] min-[651px]:w-[46px] min-[651px]:h-[46px] rounded-[13px] bg-[#f0edff] text-[#6252d9]">
+            <div className="grid place-items-center shrink-0 w-[41px] h-[41px] min-[651px]:w-[46px] min-[651px]:h-[46px] rounded-[13px] bg-[#f0edff] dark:bg-[#302d55] text-[#6252d9] dark:text-[#aaa5ff]">
               <MapPin size={21} />
             </div>
             <div>
-              <h2 className="m-0 text-[#253044] text-[17px] min-[651px]:text-[20px] font-bold">
+              <h2 className="m-0 text-[#253044] dark:text-white text-[17px] min-[651px]:text-[20px] font-bold">
                 Addresses
               </h2>
-              <p className="mt-[5px] mb-0 text-[#8a94a5] text-[13px]">
+              <p className="mt-[5px] mb-0 text-[#8a94a5] dark:text-slate-400 text-[13px]">
                 Your saved delivery addresses
               </p>
             </div>
@@ -378,27 +378,27 @@ export default function ProfileSettings() {
             <div className="grid gap-[14px]">
               {user.addresses.map((address, index) => (
                 <article
-                  className="p-[19px] border border-[#e8eaf0] rounded-[13px] bg-[#fcfcfe]"
+                  className="p-[19px] border border-[#e8eaf0] dark:border-[#2b3548] rounded-[13px] bg-[#fcfcfe] dark:bg-[#1b2537]"
                   key={index}
                 >
-                  <div className="flex items-center gap-[9px] text-[#6252d9]">
+                  <div className="flex items-center gap-[9px] text-[#6252d9] dark:text-[#aaa5ff]">
                     <MapPin size={18} />
-                    <strong className="text-[#344056] text-[15px]">
+                    <strong className="text-[#344056] dark:text-slate-200 text-[15px]">
                       Address {index + 1}
                     </strong>
                     {address.defaultAddress && (
-                      <span className="ml-auto px-[10px] py-[5px] rounded-[20px] bg-[#eeeaff] text-[#6252d9] text-[11px] font-bold">
+                      <span className="ml-auto px-[10px] py-[5px] rounded-[20px] bg-[#eeeaff] dark:bg-[#302d55] text-[#6252d9] dark:text-[#aaa5ff] text-[11px] font-bold">
                         Default
                       </span>
                     )}
                   </div>
-                  <p className="mt-3 mb-[6px] text-[#586477] leading-[1.7]">
+                  <p className="mt-3 mb-[6px] text-[#586477] dark:text-slate-300 leading-[1.7]">
                     {[address.street, address.building, address.city, address.country]
                       .filter(Boolean)
                       .join(", ")}
                   </p>
                   {address.postalCode && (
-                    <small className="text-[#8b95a5]">
+                    <small className="text-[#8b95a5] dark:text-slate-400">
                       Postal Code: {address.postalCode}
                     </small>
                   )}
@@ -406,45 +406,45 @@ export default function ProfileSettings() {
               ))}
             </div>
           ) : (
-            <div className="flex items-center gap-3 py-[18px] text-[#8d97a7]">
+            <div className="flex items-center gap-3 py-[18px] text-[#8d97a7] dark:text-slate-400">
               <MapPin size={25} />
               <p className="m-0 text-[15px]">No addresses saved yet.</p>
             </div>
           )}
-          <p className="mt-4 mb-0 text-[#929bad] text-xs leading-[1.6]">
+          <p className="mt-4 mb-0 text-[#929bad] dark:text-slate-500 text-xs leading-[1.6]">
             Address editing is not available through the currently documented API.
           </p>
         </section>
 
-        <section className="mb-6 bg-white border border-[#e5e7ed] shadow-[0_3px_12px_rgba(28,39,60,0.025)] rounded-[17px] px-[18px] py-[22px] min-[651px]:rounded-[20px] min-[651px]:p-[30px]">
+        <section className="mb-6 bg-white dark:bg-[#202a3c] shadow-[0_3px_12px_rgba(28,39,60,0.025)] dark:shadow-none rounded-[17px] px-[18px] py-[22px] min-[651px]:rounded-[20px] min-[651px]:p-[30px]">
           <div className="flex items-center gap-[11px] min-[651px]:gap-[14px] mb-[27px]">
-            <div className="grid place-items-center shrink-0 w-[41px] h-[41px] min-[651px]:w-[46px] min-[651px]:h-[46px] rounded-[13px] bg-[#f0edff] text-[#6252d9]">
+            <div className="grid place-items-center shrink-0 w-[41px] h-[41px] min-[651px]:w-[46px] min-[651px]:h-[46px] rounded-[13px] bg-[#f0edff] dark:bg-[#302d55] text-[#6252d9] dark:text-[#aaa5ff]">
               <Lock size={21} />
             </div>
             <div>
-              <h2 className="m-0 text-[#253044] text-[17px] min-[651px]:text-[20px] font-bold">
+              <h2 className="m-0 text-[#253044] dark:text-white text-[17px] min-[651px]:text-[20px] font-bold">
                 Security
               </h2>
-              <p className="mt-[5px] mb-0 text-[#8a94a5] text-[13px]">
+              <p className="mt-[5px] mb-0 text-[#8a94a5] dark:text-slate-400 text-[13px]">
                 Keep your account secure
               </p>
             </div>
           </div>
           <div className="flex max-[650px]:flex-col items-start min-[651px]:items-center justify-between gap-5">
             <div>
-              <strong className="text-[#344056] text-[15px]">Password</strong>
-              <p className="mt-[7px] mb-0 text-[#8993a3] text-[13px] leading-[1.5]">
+              <strong className="text-[#344056] dark:text-slate-200 text-[15px]">Password</strong>
+              <p className="mt-[7px] mb-0 text-[#8993a3] dark:text-slate-400 text-[13px] leading-[1.5]">
                 Password reset is available through email verification.
               </p>
             </div>
             <a
               href="/forgot-password"
-              className="inline-flex items-center justify-center gap-[9px] min-h-[46px] px-5 rounded-[11px] font-semibold no-underline cursor-pointer transition-all duration-200 ease-in-out border-[1.5px] border-[#6252d9] bg-white text-[#6252d9] hover:bg-[#f3f0ff] max-[650px]:w-full"
+              className="inline-flex items-center justify-center gap-[9px] min-h-[46px] px-5 rounded-[11px] font-semibold no-underline cursor-pointer transition-all duration-200 ease-in-out border-[1.5px] border-[#6252d9] dark:border-[#8175ed] bg-white dark:bg-[#202a3c] text-[#6252d9] dark:text-[#aaa5ff] hover:bg-[#f3f0ff] dark:hover:bg-[#302d55] max-[650px]:w-full"
             >
               Reset Password
             </a>
           </div>
-          <p className="mt-4 mb-0 text-[#929bad] text-xs leading-[1.6]">
+          <p className="mt-4 mb-0 text-[#929bad] dark:text-slate-500 text-xs leading-[1.6]">
             Password reset requires an OTP sent to your registered email.
           </p>
         </section>
