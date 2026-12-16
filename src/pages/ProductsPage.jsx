@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { getProducts } from "../api/products.api";
 import { addCartItem } from "../api/cart.api";
@@ -218,7 +218,7 @@ function ProductCard({ product, liked, onToggleLike, onAddToCart, adding }) {
 
         <button
           type="button"
-          className="btn-cart bg-teal-700 hover:bg-teal-600 dark:bg-teal-700 dark:hover:bg-teal-600 disabled:bg-slate-200 dark:disabled:bg-slate-700 disabled:text-slate-500 dark:disabled:text-slate-400"
+          className="btn-cart text-white bg-teal-700 hover:bg-teal-600 dark:bg-teal-700 dark:hover:bg-teal-600 disabled:bg-slate-200 dark:disabled:bg-slate-700 disabled:text-slate-500 dark:disabled:text-slate-400"
           disabled={outOfStock || adding}
           onClick={() => onAddToCart(product)}
         >
@@ -339,7 +339,6 @@ export default function ProductsPage() {
   // Add to cart
   async function handleAddToCart(product) {
     if (addingProductId) return;
-
     try {
       setAddingProductId(String(product.id));
 
@@ -348,18 +347,13 @@ export default function ProductsPage() {
         quantity: 1,
       });
 
-      console.log("ADD TO CART SUCCESS:", response.data);
 
       toast.success(`${product.name} added to cart`, {
         position: "top-right",
         autoClose: 2500,
       });
     } catch (err) {
-      console.error("ADD TO CART ERROR:", {
-        status: err.response?.status,
-        data: err.response?.data,
-        message: err.message,
-      });
+      
 
       toast.error(
         err.response?.data?.message || "Could not add to cart",
@@ -383,7 +377,6 @@ export default function ProductsPage() {
         ? await removeFromWishlist(id)
         : await addToWishlist(id);
 
-      console.log("WISHLIST API SUCCESS:", response.data);
 
       setLiked((prev) => {
         const next = new Set(prev);

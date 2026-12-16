@@ -9,10 +9,15 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
-
+import { useDispatch, useSelector } from "react-redux";
+import ProfileSettings from "../pages/ProfileSettings";
 function Navbar() {
+  const dispatch = useDispatch();
+  const userData = useSelector((state) => state.auth.userData);
+  const [data,setData] = useState(userData);
+  console.log(data)
   const [openSearch, setOpenSearch] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const [openMenu, setOpenMenu] = useState(false);
@@ -133,13 +138,19 @@ function Navbar() {
         </NavLink>
 
         {/* Customer */}
-        <NavLink
-          to="/profile"
-          className=" flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-700 px-3 sm:px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-sm hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 transition"
+        <div
+          className="  rounded-full border border-gray-200 dark:border-gray-700 px-3 sm:px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-sm hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-blue-600 transition"
         >
-          <User size={18} />
-          <span className="hidden md:block">Customer</span>
-        </NavLink>
+          {localStorage.getItem("token")?
+            <NavLink to={"/profile"} className="flex items-center">
+              <User size={18} />
+              <span className="hidden md:block">{userData.username}</span>
+            </NavLink>
+            :
+            <NavLink to={"/login"}>
+              Login
+            </NavLink>}
+        </div>
 
         {/* Mobile Menu Button */}
         <button

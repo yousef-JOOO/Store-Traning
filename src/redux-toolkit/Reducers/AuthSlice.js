@@ -12,35 +12,6 @@ const initialState = {
 const  AuthSlice = createSlice({
     name:"auto-slice",
     initialState:initialState,
-    // reducers:{
-//         SetUser:(state,action)=>{
-//             state.loading = false,
-//             state.error = "",
-//             state.userData = action.payload,
-//             localStorage.setItem("token",state.token)
-//         },
-//         SetError:(state,action)=>{
-//             state.loading = false,
-//             state.error = action.payload||"Login filled",
-//             state.userData =null
-//         },
-
-
-//         SetLoading:(state,action)=>{
-//             state.loading = action.payload
-// },
-//         // SetLoading:(state,action)=>{
-//         //     state.loading = action.payload || true
-//         // },
-//         SetLogout:(state)=>{
-//             state.userData = null,
-//             state.error = ""
-//     }},
-//     //     extraReducers:(builder)=>{
-//     //         builder
-//     //             .addCase()
-        
-//     // }
 
 
 

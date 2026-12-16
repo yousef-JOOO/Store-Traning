@@ -30,53 +30,77 @@ export default function ProfileSettings() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+ 
   const [form, setForm] = useState({
     username: "",
     phone: "",
     avatar: "",
   });
 
-  useEffect(() => {
-    let active = true;
 
-    const loadProfile = async () => {
-      try {
-        setLoading(true);
-        const response = await getme();
-        const currentUser = response.data.user;
+useEffect(() => {
+  let active = true;
 
-        if (!currentUser) {
-          throw new Error("User data was not returned by the server.");
-        }
+  const loadProfile = async () => {
+    // Check authentication token first
+    if (!localStorage.getItem("token")) {
+      dispatch(SetLogout());
 
-        if (active) {
-          setUser(currentUser);
-          dispatch(SetUser(currentUser));
-          setForm({
-            username: currentUser.username || "",
-            phone: currentUser.phone || "",
-            avatar: currentUser.avatar || "",
-          });
-        }
-      } catch (err) {
-        if (active) {
-          setError(
-            err.response?.data?.message ||
-              err.message ||
-              "Unable to load profile."
-          );
-        }
-      } finally {
-        if (active) setLoading(false);
+      if (active) {
+        setUser(null);
+        setLoading(false);
       }
-    };
 
-    loadProfile();
+      return;
+    }
 
-    return () => {
-      active = false;
-    };
-  }, [dispatch]);
+    try {
+      setLoading(true);
+
+      const response = await getme();
+      const currentUser = response.data.user;
+
+      if (!currentUser) {
+        throw new Error("User data was not returned by the server.");
+      }
+
+      if (active) {
+        setUser(currentUser);
+        dispatch(SetUser(currentUser));
+
+        setForm({
+          username: currentUser.username || "",
+          phone: currentUser.phone || "",
+          avatar: currentUser.avatar || "",
+        });
+      }
+    } catch (err) {
+      if (active) {
+        setError(
+          err.response?.data?.message ||
+          err.message ||
+          "Unable to load profile."
+        );
+
+        if (err.response?.status === 401) {
+          localStorage.removeItem("token");
+          dispatch(SetLogout());
+          setUser(null);
+        }
+      }
+    } finally {
+      if (active) {
+        setLoading(false);
+      }
+    }
+  };
+
+  loadProfile();
+
+  return () => {
+    active = false;
+  };
+}, [dispatch]);
 
   const handleEdit = () => {
     setForm({

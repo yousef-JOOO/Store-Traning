@@ -19,9 +19,9 @@ function Footer() {
         <div className="flex flex-col gap-2">
           <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Quick Links</h3>
           <Link to="/shop" className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-900">Shop</Link>
-          <Link to="/Myorder" className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-900">My Orders</Link>
+          <Link to="/orders" className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-900">My Orders</Link>
           <Link to="/wishlist" className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-900">Wishlist</Link>
-          <Link to="/Customer" className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-900">Profile</Link>
+          <Link to="/profile" className="text-sm text-gray-600 dark:text-gray-300 hover:text-blue-900">Profile</Link>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -29,7 +29,7 @@ function Footer() {
           <div className="flex items-center gap-3">
             <a href="#" className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center shadow shadow-sm hover:text-blue-900"><Globe size={18} /></a>
             <a href="#" className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center shadow shadow-sm hover:text-blue-900"><MessageCircle size={18} /></a>
-            <a href="#" className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center shadow shadow-sm hover:text-blue-900"><Heart size={18} /></a>
+            <a href="/wishlist" className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center shadow shadow-sm hover:text-blue-900"><Heart size={18} /></a>
           </div>
         </div>
       </div>
